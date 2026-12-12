@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="Офлайн-рабочая тетрадь мастера бумажной лозы: расчёт трубочек и бумаги для круглых, овальных и прямоугольных изделий, учёт заказов и смеситель составов.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Лоза — рабочая тетрадь мастера">
+  <meta property="og:description" content="Расчёт материалов, заказы, сметы и составы для мастерской плетения из бумажной лозы.">
+  <title>Лоза — рабочая тетрадь мастера</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #FAF7F2;
+      --paper: #FFFDF9;
+      --paper-soft: #F7F2EA;
+      --line: #E6DFD5;
+      --text: #3B312B;
+      --muted: #81756B;
+      --faint: #A99D91;
+      --rose: #C87D6B;
+      --rose-dark: #A65E50;
+      --rose-soft: #F7EAE5;
+      --sage: #7D8E7A;
+      --sage-dark: #5D725D;
+      --sage-soft: #EDF2EA;
+      --error: #A85D4F;
+      --radius: 15px;
+      --radius-small: 11px;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid rgba(200, 125, 107, .58);
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .page { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 27px 0 38px; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border: 1px solid #D9CFC2; border-radius: 50%; color: var(--rose-dark); background: var(--paper); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-name { font-family: var(--serif); font-size: 24px; letter-spacing: -.5px; }
+    .brand-note { margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .header-illustration { width: 96px; height: 56px; color: #A99B8D; opacity: .8; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: 25px; }
+    .eyebrow { margin: 0 0 9px; color: var(--rose-dark); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(35px, 5vw, 52px); font-weight: 400; line-height: 1.06; letter-spacing: -1.3px; }
+    h1 em { color: var(--rose-dark); font-weight: 400; }
+    .intro-copy { max-width: 600px; margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .intro-aside { max-width: 190px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-small); color: var(--muted); background: rgba(255,253,249,.65); font-family: var(--serif); font-size: 14px; line-height: 1.4; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 17px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: #F2ECE3; }
+    .tab-button { min-height: 39px; padding: 8px 17px; border: 1px solid transparent; border-radius: 9px; color: #766B62; background: transparent; font-size: 12px; font-weight: 650; transition: background .16s, color .16s, border-color .16s; }
+    .tab-button:hover { color: var(--text); }
+    .tab-button[aria-selected="true"] { border-color: #E7DED2; color: var(--text); background: var(--paper); }
+    .tab-panel { animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: .7; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .calculator-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr); align-items: start; gap: 17px; }
+    .panel { min-width: 0; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .panel + .panel { margin-top: 14px; }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.2; }
+    .panel-title.small { font-size: 20px; }
+    .subheading { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .field { min-width: 0; margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; color: #5C5048; font-size: 12px; font-weight: 650; }
+    .control, .text-control, .select-control, .textarea-control {
+      width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-small);
+      color: var(--text); background: #FFFEFC; font-size: 13px; transition: border-color .15s, background .15s;
+    }
+    .control:focus, .text-control:focus, .select-control:focus, .textarea-control:focus { border-color: #D7A093; background: #fff; outline: none; }
+    .select-control { appearance: none; padding-right: 35px; }
+    .select-wrap { position: relative; }
+    .select-wrap::after { position: absolute; top: 16px; right: 14px; width: 7px; height: 7px; transform: rotate(45deg); border-right: 1px solid #8E8176; border-bottom: 1px solid #8E8176; content: ""; pointer-events: none; }
+    .control, .text-control { font-variant-numeric: tabular-nums; }
+    .textarea-control { min-height: 76px; resize: vertical; line-height: 1.5; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .choice-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice { position: relative; display: block; min-width: 0; }
+    .choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .choice > span { display: flex; min-height: 47px; align-items: center; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--radius-small); color: #62574E; background: #FFFEFC; font-size: 11px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: border-color .15s, background .15s; }
+    .choice input:checked + span { border-color: #D7A093; color: var(--rose-dark); background: var(--rose-soft); }
+    .choice input:focus-visible + span { outline: 2px solid rgba(200,125,107,.45); outline-offset: 2px; }
+    .field-separator { height: 1px; margin: 21px 0; background: var(--line); }
+    .dimension-box { padding: 14px; border: 1px solid #EEE7DE; border-radius: 13px; background: #FCFAF6; }
+    .dimension-box .field { margin: 0; }
+    .unit-wrap { position: relative; }
+    .unit-wrap .control { padding-right: 37px; }
+    .unit { position: absolute; top: 13px; right: 12px; color: var(--faint); font-size: 11px; pointer-events: none; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 15px; }
+    .preset-chip { min-height: 30px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #796D62; background: #FBF8F3; font-size: 10px; transition: border-color .15s, background .15s, color .15s; }
+    .preset-chip:hover, .preset-chip[aria-pressed="true"] { border-color: #D7A093; color: var(--rose-dark); background: var(--rose-soft); }
+    .switch-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .switch { display: flex; min-height: 41px; align-items: center; gap: 9px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; color: #65594F; background: #FFFEFC; font-size: 11px; cursor: pointer; }
+    .switch input { width: 15px; height: 15px; margin: 0; accent-color: var(--rose); }
+    .tip-wrap { position: relative; display: inline-flex; align-items: center; }
+    .tip-button { display: inline-grid; width: 17px; height: 17px; place-items: center; padding: 0; border: 1px solid #D9CFC2; border-radius: 50%; color: #8B796B; background: #FCF8F2; font-size: 10px; font-weight: 700; line-height: 1; }
+    .tip-text { position: absolute; z-index: 8; top: 24px; left: 0; width: min(250px, calc(100vw - 32px)); max-width: calc(100vw - 32px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; color: #62564C; background: #FFFDF9; box-shadow: 0 5px 18px rgba(59,49,43,.08); font-size: 11px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .button { display: inline-flex; min-height: 41px; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; border: 1px solid #C87D6B; border-radius: 10px; color: #FFFDF9; background: var(--rose); font-size: 11px; font-weight: 650; transition: background .15s, border-color .15s; }
+    .button:hover { border-color: var(--rose-dark); background: var(--rose-dark); }
+    .button.secondary { border-color: var(--line); color: #66594F; background: #F8F3EC; }
+    .button.secondary:hover { border-color: #D6C9BB; background: #F1E9DE; }
+    .button.quiet { color: #776C62; background: transparent; border-color: transparent; }
+    .button.quiet:hover { background: #F7F1E9; }
+    .button.danger { border-color: #E7D1CB; color: #995D52; background: #FBF0EC; }
+    .feedback { min-height: 17px; margin: 9px 0 0; color: var(--sage-dark); font-size: 11px; line-height: 1.45; }
+    .feedback.error { color: var(--error); }
+    .validation { display: none; margin-top: 12px; color: var(--error); font-size: 11px; line-height: 1.5; }
+    .validation.visible { display: block; }
+
+    .result-column { position: sticky; top: 16px; min-width: 0; }
+    .result-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .result-head { padding: 21px 22px 18px; background: #F7F1E9; }
+    .result-kicker { margin: 0 0 12px; color: var(--rose-dark); font-size: 10px; font-weight: 700; letter-spacing: 1.35px; text-transform: uppercase; }
+    .result-label { color: #74685E; font-size: 12px; }
+    .result-total { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; color: var(--text); font-family: var(--serif); font-size: clamp(48px, 5vw, 66px); line-height: 1.08; font-variant-numeric: tabular-nums; }
+    .result-unit { color: var(--muted); font-family: var(--sans); font-size: 13px; }
+    .result-caption { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .paper-callout { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 11px 12px; border: 1px solid #E8DED2; border-radius: 10px; background: rgba(255,253,249,.82); color: #6E6156; font-size: 11px; }
+    .paper-callout strong { color: var(--sage-dark); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .paper-detail { margin: 7px 0 0; color: var(--faint); font-size: 10px; line-height: 1.4; }
+    .result-body { padding: 17px 21px 20px; }
+    .breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .breakdown-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #F0EBE4; color: #796D62; font-size: 11px; }
+    .breakdown-row strong { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .breakdown-row.total { grid-column: 1 / -1; margin-top: 4px; padding-top: 11px; border-bottom: 0; color: var(--text); font-weight: 700; }
+    .breakdown-row.total strong { color: var(--rose-dark); font-size: 15px; }
+    .diagram-card { margin-top: 13px; padding: 15px 15px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .diagram-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 3px; }
+    .diagram-title { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .diagram-caption { color: var(--faint); font-size: 10px; }
+    .product-diagram { display: block; width: 100%; max-height: 270px; overflow: visible; }
+    .product-diagram .outline { fill: #F6EDE3; stroke: #9C7961; stroke-width: 1.7; stroke-linejoin: round; }
+    .product-diagram .rim { fill: none; stroke: #9C7961; stroke-width: 1.7; }
+    .product-diagram .weave { fill: none; stroke: #C9A88C; stroke-width: 1.05; stroke-linecap: round; }
+    .product-diagram .measure { fill: none; stroke: #9A8A7B; stroke-width: 1.05; marker-start: url(#arrowHead); marker-end: url(#arrowHead); }
+    .product-diagram .measure-text { fill: #76685D; font-family: var(--sans); font-size: 10px; }
+    .product-diagram .detail { fill: none; stroke: #9A806B; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .product-diagram .lid { fill: #F1E2D6; stroke: #9C7961; stroke-width: 1.6; }
+    .diagram-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; color: var(--muted); font-size: 10px; }
+    .diagram-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; background: #C9A88C; }
+    .hint-card { margin-top: 13px; padding: 17px 19px; border: 1px solid #E3E9DF; border-radius: var(--radius); background: #F5F8F2; }
+    .hint-card h3 { margin: 0 0 9px; color: #536650; font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .hint-card p { margin: 6px 0; color: #6E7D69; font-size: 11px; line-height: 1.5; }
+    .hint-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .hint-stat { padding: 10px; border: 1px solid #E2E9DE; border-radius: 9px; background: rgba(255,255,255,.55); }
+    .hint-stat span { display: block; color: #82907E; font-size: 10px; }
+    .hint-stat strong { display: block; margin-top: 4px; color: #536650; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+    .orders-layout { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 16px; }
+    .price-card { margin-top: 14px; padding: 18px 20px; border: 1px solid #E4DDD3; border-radius: var(--radius); background: #F8F4ED; }
+    .price-kicker { color: var(--muted); font-size: 10px; }
+    .price-total { margin: 4px 0 13px; color: var(--text); font-family: var(--serif); font-size: 34px; font-variant-numeric: tabular-nums; }
+    .price-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid #E9E1D7; color: #7A6F64; font-size: 11px; }
+    .price-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .backup-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .order-list-wrap { margin-top: 15px; }
+    .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: var(--text); font-family: var(--serif); font-size: 20px; }
+    .count { color: var(--muted); font-family: var(--sans); font-size: 10px; }
+    .empty-state { padding: 19px 13px; border: 1px dashed #DCD2C6; border-radius: 11px; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.5; }
+    .order-list { display: grid; gap: 10px; }
+    .order-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #FFFEFC; }
+    .order-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .order-name { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 400; overflow-wrap: anywhere; }
+    .order-meta { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+    .order-recipe { margin: 8px 0 0; padding: 8px 9px; border-radius: 8px; color: #76695D; background: #F8F4ED; font-size: 10px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .order-progress-head { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0 6px; color: #7E7166; font-size: 10px; }
+    .order-progress-head strong { color: var(--sage-dark); font-variant-numeric: tabular-nums; }
+    .progress-track { height: 5px; overflow: hidden; border-radius: 10px; background: #EEE9E1; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--sage); transition: width .2s ease; }
+    .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 11px; }
+    .check-item { display: flex; align-items: flex-start; gap: 6px; color: #766B61; font-size: 10px; line-height: 1.35; cursor: pointer; }
+    .check-item input { width: 13px; height: 13px; flex: 0 0 13px; margin: 0; accent-color: var(--sage); }
+    .order-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .small-button { min-height: 30px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: #6E6258; background: #F9F5EF; font-size: 10px; }
+    .small-button:hover { border-color: #D5C7B9; background: #F1E9DE; }
+    .small-button.danger { color: #9B6257; }
+    .status { padding: 5px 8px; border-radius: 999px; color: #5F735B; background: var(--sage-soft); font-size: 9px; white-space: nowrap; }
+
+    .workshop-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 16px; align-items: start; }
+    .range-row { display: grid; grid-template-columns: minmax(100px, 1fr) 105px; align-items: center; gap: 12px; }
+    input[type="range"] { width: 100%; accent-color: var(--rose); }
+    .range-value { text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .beaker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .beaker-card { padding: 12px 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #FFFEFC; text-align: center; }
+    .beaker-svg { display: block; width: 100%; height: 118px; margin: 0 auto 4px; }
+    .beaker-title { min-height: 28px; color: #6D6157; font-size: 10px; line-height: 1.35; }
+    .beaker-amount { margin-top: 4px; color: var(--text); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .beaker-unit { color: var(--muted); font-size: 9px; }
+    .ratio-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ratio-choice { position: relative; }
+    .ratio-choice input { position: absolute; opacity: 0; }
+    .ratio-choice span { display: block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; color: #776B60; background: #FFFEFC; font-size: 11px; cursor: pointer; }
+    .ratio-choice input:checked + span { border-color: #D7A093; color: var(--rose-dark); background: var(--rose-soft); }
+    .ratio-choice input:focus-visible + span { outline: 2px solid rgba(200,125,107,.45); outline-offset: 2px; }
+    .humidity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .humidity-button { min-height: 45px; padding: 8px 7px; border: 1px solid var(--line); border-radius: 9px; color: #766A60; background: #FFFEFC; font-size: 10px; line-height: 1.3; }
+    .humidity-button[aria-pressed="true"] { border-color: #B8C6B2; color: var(--sage-dark); background: var(--sage-soft); }
+    .humidity-rule { min-height: 34px; margin: 11px 0 0; color: #71806D; font-size: 11px; line-height: 1.5; }
+    .note-card { padding: 16px 18px; border: 1px solid #E2E9DE; border-radius: 13px; background: #F5F8F2; }
+    .note-card h3 { margin: 0 0 7px; color: #536650; font-family: var(--serif); font-size: 19px; font-weight: 400; }
+    .note-card p { margin: 0; color: #71806D; font-size: 11px; line-height: 1.5; }
+    .site-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: #9A8E82; font-size: 10px; line-height: 1.55; }
+    .site-footer strong { color: #74675C; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .calculator-layout { grid-template-columns: minmax(0, 1fr) minmax(310px, .9fr); }
+      .orders-layout, .workshop-layout { grid-template-columns: 1fr; }
+      .result-column { position: static; }
+    }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 26px, 520px); padding-top: 18px; }
+      .site-header { margin-bottom: 25px; }
+      .header-illustration { width: 76px; }
+      .intro { grid-template-columns: 1fr; gap: 12px; }
+      .intro-aside { max-width: 100%; }
+      h1 { font-size: 40px; }
+      .calculator-layout { grid-template-columns: 1fr; }
+      .panel { padding: 19px 16px; }
+      .tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .tab-button { padding: 7px 4px; font-size: 10px; }
+      .field-grid.three { grid-template-columns: 1fr 1fr; }
+      .breakdown { grid-template-columns: 1fr; }
+      .breakdown-row.total { grid-column: auto; }
+      .beaker-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .site-footer { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .choice-row.three { grid-template-columns: 1fr; }
+      .field-grid, .field-grid.three { grid-template-columns: minmax(0, 1fr); }
+      .checklist { grid-template-columns: 1fr; }
+      .humidity-grid { grid-template-columns: 1fr; }
+      .tip-text { left: auto; right: 0; }
+      .button-row > .button, .backup-row > .button { max-width: 100%; white-space: normal; }
+      .order-card-top { flex-wrap: wrap; }
+      .site-footer { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 340px) {
+      .page { width: calc(100% - 20px); }
+      .panel { padding: 16px 12px; }
+      .tab-button { font-size: 9px; }
+      .result-head, .result-body { padding-left: 15px; padding-right: 15px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .tabs, .button-row, .backup-row, .site-footer { display: none !important; }
+      .panel, .result-card, .diagram-card, .hint-card, .price-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 23C9 17 14 10 23 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8.2 18.5C6.5 14.6 8.1 11.4 12.4 10.2C12.8 14.4 11.4 17.1 8.2 18.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M14.2 12.4C14.3 8.5 17.4 6.4 21.3 7C20.8 10.8 18.4 13 14.2 12.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">Лоза</div>
+          <div class="brand-note">рабочая тетрадь мастера</div>
+        </div>
+      </div>
+      <svg class="header-illustration" viewBox="0 0 120 70" fill="none" aria-hidden="true">
+        <path d="M15 48C34 39 44 31 65 12M39 34C31 23 32 16 42 11C48 22 47 28 39 34ZM54 23C55 12 64 7 75 11C71 22 64 26 54 23Z" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M79 30V53C79 59 91 63 103 58C108 56 110 53 110 50V29M79 30C79 36 110 36 110 29M79 30C79 24 110 24 110 29M84 34V54M91 35V58M98 35V59M105 34V57" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">Материалы · расчёты · заказы</p>
+          <h1 id="pageTitle">Тихое место<br>для вашей <em>мастерской</em></h1>
+          <p class="intro-copy">Расчёт для разных форм, учёт заказов и приготовление составов — в одном месте.</p>
+        </div>
+        <div class="intro-aside">От первой бумажной полосы до готового изделия.</div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Разделы рабочей тетради">
+        <button class="tab-button" id="tabCalc" type="button" role="tab" aria-selected="true" aria-controls="panelCalc" data-tab="calc">Расчёт</button>
+        <button class="tab-button" id="tabOrders" type="button" role="tab" aria-selected="false" aria-controls="panelOrders" data-tab="orders">Заказы</button>
+        <button class="tab-button" id="tabGuide" type="button" role="tab" aria-selected="false" aria-controls="panelGuide" data-tab="guide">Мастерская</button>
+      </nav>
+
+      <section class="tab-panel" id="panelCalc" role="tabpanel" aria-labelledby="tabCalc">
+        <div class="calculator-layout">
+          <form class="panel" id="calculatorForm" novalidate>
+            <h2 class="panel-title">Параметры изделия</h2>
+
+            <div class="field">
+              <label class="field-label" for="tubeType">Трубочка и спица</label>
+              <div class="select-wrap">
+                <select class="select-control" id="tubeType">
+                  <option value="thin">Спица 1,5 мм · 30 см</option>
+                  <option value="thick">Спица 2,0 мм · 40 см</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Быстрый выбор изделия</span>
+              <div class="preset-row" aria-label="Шаблоны типовых изделий">
+                <button class="preset-chip" type="button" data-preset="tray" aria-pressed="false">Поднос</button>
+                <button class="preset-chip" type="button" data-preset="breadbox" aria-pressed="false">Хлебница</button>
+                <button class="preset-chip" type="button" data-preset="basket" aria-pressed="false">Корзина</button>
+                <button class="preset-chip" type="button" data-preset="box" aria-pressed="false">Короб с крышкой</button>
+                <button class="preset-chip" type="button" data-preset="planter" aria-pressed="false">Кашпо</button>
+                <button class="preset-chip" type="button" data-preset="napkin" aria-pressed="false">Салфетница</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Форма изделия</span>
+              <div class="choice-row three">
+                <label class="choice"><input type="radio" name="shape" value="round" checked><span>Круглая</span></label>
+                <label class="choice"><input type="radio" name="shape" value="oval"><span>Овальная</span></label>
+                <label class="choice"><input type="radio" name="shape" value="rect"><span>Прямоугольная</span></label>
+              </div>
+            </div>
+
+            <div class="field dimension-box">
+              <span class="field-label">Размеры, сантиметры</span>
+              <div class="field-grid" id="roundDimensions">
+                <div class="field">
+                  <label class="field-label" for="diameter">Диаметр</label>
+                  <div class="unit-wrap"><input class="control" id="diameter" type="number" min="1" max="500" step="0.5" value="24" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="roundHeight">Высота</label>
+                  <div class="unit-wrap"><input class="control" id="roundHeight" type="number" min="1" max="500" step="0.5" value="18" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+              </div>
+              <div class="field-grid" id="ovalDimensions" hidden>
+                <div class="field">
+                  <label class="field-label" for="ovalLength">Длина</label>
+                  <div class="unit-wrap"><input class="control" id="ovalLength" type="number" min="1" max="500" step="0.5" value="34" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ovalWidth">Ширина</label>
+                  <div class="unit-wrap"><input class="control" id="ovalWidth" type="number" min="1" max="500" step="0.5" value="22" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="ovalHeight">Высота</label>
+                  <div class="unit-wrap"><input class="control" id="ovalHeight" type="number" min="1" max="500" step="0.5" value="12" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+              </div>
+              <div class="field-grid" id="rectDimensions" hidden>
+                <div class="field">
+                  <label class="field-label" for="length">Длина</label>
+                  <div class="unit-wrap"><input class="control" id="length" type="number" min="1" max="500" step="0.5" value="30" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="width">Ширина</label>
+                  <div class="unit-wrap"><input class="control" id="width" type="number" min="1" max="500" step="0.5" value="20" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="rectHeight">Высота</label>
+                  <div class="unit-wrap"><input class="control" id="rectHeight" type="number" min="1" max="500" step="0.5" value="18" inputmode="decimal"><span class="unit">см</span></div>
+                </div>
+              </div>
+              <div class="validation" id="calcValidation" role="alert"></div>
+            </div>
+
+            <div class="field-separator"></div>
+            <h3 class="subheading">Бумага для скрутки</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="paperFormat">Формат бумаги</label>
+                <div class="select-wrap">
+                  <select class="select-control" id="paperFormat">
+                    <option value="a4">А4</option>
+                    <option value="a3">А3 / газетный лист</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="stripWidth">Ширина полосы</label>
+                <div class="select-wrap">
+                  <select class="select-control" id="stripWidth">
+                    <option value="7">Около 7 см</option>
+                    <option value="10.5">Около 10,5 см</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-separator"></div>
+            <h3 class="subheading">Основание и рисунок</h3>
+            <div class="field">
+              <span class="field-label">Основание</span>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="baseType" value="woven" checked><span>Плетёное дно</span></label>
+                <label class="choice"><input type="radio" name="baseType" value="plywood"><span>Фанерное донышко</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="weaving">Узор стенок
+                <span class="tip-wrap"><button class="tip-button" type="button" data-tip="chintz" aria-expanded="false" aria-label="Пояснение: ситцевое плетение">?</button><span class="tip-text" id="tip-chintz" role="tooltip" hidden>Ситцевое — трубочка идёт попеременно перед и за стойками. Верёвочка обвивает стойки двумя или тремя трубочками, а послойное укладывает трубочки рядом, ряд за рядом.</span></span>
+              </label>
+              <div class="select-wrap">
+                <select class="select-control" id="weaving">
+                  <option value="chintz">Ситцевое</option>
+                  <option value="rope2">Верёвочка в 2 трубочки</option>
+                  <option value="rope3">Верёвочка в 3 трубочки</option>
+                  <option value="layered">Послойное плетение</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="edgeType">Загибка края
+                <span class="tip-wrap"><button class="tip-button" type="button" data-tip="edge" aria-expanded="false" aria-label="Пояснение: загибка края">?</button><span class="tip-text" id="tip-edge" role="tooltip" hidden>Розга или коса — декоративная загибка несколькими стойками, для неё нужно больше рабочих трубочек.</span></span>
+              </label>
+              <div class="select-wrap">
+                <select class="select-control" id="edgeType">
+                  <option value="simple">Простая (в 1–2 трубочки)</option>
+                  <option value="decorative">Пышная (розга / коса)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">Дополнительные элементы</span>
+              <div class="switch-list">
+                <label class="switch"><input id="addLid" type="checkbox"> Добавить крышку</label>
+                <label class="switch"><input id="addHandles" type="checkbox"> Добавить ручки</label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="reserve">Запас на стыковку и обрезку</label>
+              <div class="select-wrap">
+                <select class="select-control" id="reserve">
+                  <option value="10">10%</option>
+                  <option value="12" selected>12%</option>
+                  <option value="15">15%</option>
+                </select>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="button secondary" type="button" id="resetCalc">Сбросить</button>
+              <button class="button" type="button" id="sendToOrder">Перенести в заказ</button>
+            </div>
+          </form>
+
+          <aside class="result-column" aria-label="Результат расчёта и схема изделия">
+            <section class="result-card" aria-live="polite">
+              <div class="result-head">
+                <p class="result-kicker">Расход материалов</p>
+                <div class="result-label">Всего трубочек</div>
+                <div class="result-total"><span id="totalCount">—</span><span class="result-unit">шт.</span></div>
+                <p class="result-caption" id="resultCaption">Измените размеры — расчёт обновится автоматически.</p>
+                <div class="paper-callout"><span>Бумаги на нарезку</span><strong id="paperCount">—</strong></div>
+                <p class="paper-detail" id="paperDetail"></p>
+              </div>
+              <div class="result-body">
+                <div class="breakdown" aria-label="Разбивка расхода трубочек">
+                  <div class="breakdown-row"><span>Донышко</span><strong id="floorCount">—</strong></div>
+                  <div class="breakdown-row"><span>Стойки</span><strong id="stakesCount">—</strong></div>
+                  <div class="breakdown-row"><span>Стенки</span><strong id="wallsCount">—</strong></div>
+                  <div class="breakdown-row"><span>Загибка</span><strong id="edgeCount">—</strong></div>
+                  <div class="breakdown-row"><span>Крышка</span><strong id="lidCount">—</strong></div>
+                  <div class="breakdown-row"><span>Ручки</span><strong id="handlesCount">—</strong></div>
+                  <div class="breakdown-row"><span>Запас</span><strong id="reserveCount">—</strong></div>
+                  <div class="breakdown-row total"><span>Итого</span><strong id="totalBreakdown">—</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="diagram-card" aria-labelledby="diagramTitle">
+              <div class="diagram-head">
+                <h3 class="diagram-title" id="diagramTitle">Схема изделия</h3>
+                <span class="diagram-caption">вид сбоку</span>
+              </div>
+              <svg class="product-diagram" id="productDiagram" viewBox="0 0 400 300" role="img" aria-label="Схематичный чертёж изделия с размерами">
+                <defs>
+                  <marker id="arrowHead" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="#9A8A7B" stroke-width="1"/></marker>
+                </defs>
+                <g id="roundDrawing">
+                  <path class="outline" id="roundBody" d="M125 105C130 150 138 203 143 220C160 238 240 238 257 220C262 203 270 150 275 105Z"/>
+                  <ellipse class="rim" id="roundTop" cx="200" cy="105" rx="75" ry="22"/>
+                  <path class="rim" id="roundBottom" d="M143 220C160 240 240 240 257 220"/>
+                  <path class="weave" id="roundWeave1" d="M130 142Q200 157 270 142"/>
+                  <path class="weave" id="roundWeave2" d="M135 174Q200 188 265 174"/>
+                  <path class="weave" id="roundWeave3" d="M140 204Q200 216 260 204"/>
+                </g>
+                <g id="rectDrawing" style="display:none">
+                  <path class="outline" id="rectBody" d="M118 103L154 81L282 81L250 103L250 221L118 221Z"/>
+                  <path class="outline" id="rectSide" d="M250 103L282 81L282 198L250 221Z"/>
+                  <path class="rim" id="rectRim" d="M118 103L154 81L282 81L250 103Z"/>
+                  <path class="weave" id="rectWeave1" d="M118 143L250 143L282 122"/>
+                  <path class="weave" id="rectWeave2" d="M118 176L250 176L282 155"/>
+                  <path class="weave" id="rectWeave3" d="M118 207L250 207L282 186"/>
+                </g>
+                <g id="lidDrawing" style="display:none">
+                  <path class="lid" id="lidShape" d="M119 94L151 75L284 75L252 94Z"/>
+                  <path class="detail" d="M182 72Q200 55 218 72"/>
+                </g>
+                <g id="handlesDrawing" style="display:none">
+                  <path class="detail" d="M145 104Q145 55 174 72"/>
+                  <path class="detail" d="M255 104Q255 55 226 72"/>
+                </g>
+                <path class="measure" id="horizontalMeasure" d="M117 254L283 254"/>
+                <path class="measure" id="verticalMeasure" d="M329 104L329 220"/>
+                <text class="measure-text" id="horizontalText" x="200" y="271" text-anchor="middle">Ø 24 см</text>
+                <text class="measure-text" id="verticalText" x="340" y="165" text-anchor="middle" transform="rotate(90 340 165)">Высота 18 см</text>
+                <text class="measure-text" id="widthText" x="200" y="288" text-anchor="middle"></text>
+              </svg>
+              <div class="diagram-legend"><span><i class="legend-dot"></i> Стенки</span><span>↔ Размеры меняются вместе с полями</span></div>
+            </section>
+
+            <section class="hint-card" aria-labelledby="weaverHintsTitle">
+              <h3 id="weaverHintsTitle">Подсказка плетуна</h3>
+              <p id="stakeHint">Схема стоек появится после расчёта.</p>
+              <p id="rhythmHint"></p>
+              <div class="hint-stats">
+                <div class="hint-stat"><span>Грунтовка ПВА + вода 1:1</span><strong id="primerAmount">—</strong></div>
+                <div class="hint-stat"><span>Акриловый лак · 2 слоя</span><strong id="lacquerAmount">—</strong></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panelOrders" role="tabpanel" aria-labelledby="tabOrders" hidden>
+        <div class="orders-layout">
+          <div>
+            <section class="panel" aria-labelledby="orderFormTitle">
+              <h2 class="panel-title" id="orderFormTitle">Карточка заказа</h2>
+              <div class="field">
+                <label class="field-label" for="orderName">Для кого / название изделия</label>
+                <input class="text-control" id="orderName" type="text" maxlength="120" placeholder="Например, поднос для Анны" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="field-label" for="colorRecipe">Рецепт цвета / заметки</label>
+                <textarea class="textarea-control" id="colorRecipe" maxlength="1200" placeholder="Например: дуб + капля ореха, разведение 1:2, матовый лак"></textarea>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="tubeCost">Цена одной трубочки, ₽</label>
+                  <input class="control" id="tubeCost" type="number" min="0" max="1000000" step="0.01" value="2" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="laborCost">Работа мастера, ₽</label>
+                  <input class="control" id="laborCost" type="number" min="0" max="100000000" step="50" value="1500" inputmode="decimal">
+                </div>
+              </div>
+              <div class="button-row">
+                <button class="button" type="button" id="saveOrder">Сохранить заказ</button>
+                <button class="button secondary" type="button" id="copyEstimate">Скопировать смету</button>
+                <button class="button quiet" type="button" id="newOrder">Новая карточка</button>
+              </div>
+              <p class="feedback" id="orderFeedback" role="status" aria-live="polite"></p>
+            </section>
+            <section class="price-card" aria-live="polite" aria-label="Расчёт стоимости заказа">
+              <div class="price-kicker">Ориентировочная цена для клиента</div>
+              <div class="price-total" id="priceTotal">—</div>
+              <div class="price-line"><span>Трубочки и подготовка</span><strong id="materialPrice">—</strong></div>
+              <div class="price-line"><span>Работа мастера</span><strong id="laborPrice">—</strong></div>
+              <div class="price-line"><span>Количество трубочек</span><strong id="priceTubeCount">—</strong></div>
+            </section>
+          </div>
+          <div>
+            <section class="panel" aria-labelledby="backupTitle">
+              <h2 class="panel-title small" id="backupTitle">Резервная копия заказов</h2>
+              <div class="backup-row">
+                <button class="button secondary" type="button" id="exportOrders">Сохранить базу в файл</button>
+                <button class="button secondary" type="button" id="importOrders">Загрузить из файла</button>
+                <input id="importFile" type="file" accept=".json,application/json" hidden>
+              </div>
+              <p class="feedback" id="backupFeedback" role="status" aria-live="polite"></p>
+            </section>
+            <section class="panel order-list-wrap" aria-labelledby="orderListTitle">
+              <div class="list-heading"><span id="orderListTitle">Журнал заказов</span><span class="count" id="orderCount">0 заказов</span></div>
+              <p class="empty-state" id="emptyOrders">Пока здесь нет заказов. Сохраните первую карточку — её этапы и рецепт цвета останутся в журнале.</p>
+              <div class="order-list" id="orderList"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panelGuide" role="tabpanel" aria-labelledby="tabGuide" hidden>
+        <div class="workshop-layout">
+          <div>
+            <section class="panel" aria-labelledby="mixTitle">
+              <h2 class="panel-title" id="mixTitle">Смеситель составов</h2>
+              <div class="field">
+                <label class="field-label" for="mixCount">Количество трубочек</label>
+                <div class="range-row">
+                  <input id="mixRange" type="range" min="10" max="1000" step="10" value="100" aria-label="Количество трубочек, ползунок">
+                  <div class="range-value"><span id="mixCountLabel">100</span> шт.</div>
+                </div>
+                <input class="control" id="mixCount" type="number" min="1" max="10000" step="1" value="100" inputmode="numeric" style="margin-top:9px">
+              </div>
+              <div class="field">
+                <label class="field-label" for="mixTubeType">Толщина трубочек</label>
+                <div class="select-wrap">
+                  <select class="select-control" id="mixTubeType">
+                    <option value="thin">Спица 1,5 мм</option>
+                    <option value="thick">Спица 2,0 мм</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Пропорция грунтовки ПВА : вода</span>
+                <div class="ratio-row">
+                  <label class="ratio-choice"><input type="radio" name="primerRatio" value="1" checked><span>1 : 1 · жёстче</span></label>
+                  <label class="ratio-choice"><input type="radio" name="primerRatio" value="2"><span>1 : 2 · пластичнее</span></label>
+                </div>
+              </div>
+              <div class="button-row">
+                <button class="button secondary" type="button" id="useCalcCount">Подставить из расчёта</button>
+              </div>
+            </section>
+            <section class="panel" aria-labelledby="humidityTitle">
+              <h2 class="panel-title small" id="humidityTitle">Влажность лозы</h2>
+              <div class="humidity-grid" role="group" aria-label="Выбор влажности трубочек">
+                <button class="humidity-button" type="button" data-humidity="dry" aria-pressed="false">Сухая<br>для хранения</button>
+                <button class="humidity-button" type="button" data-humidity="damp" aria-pressed="true">Увлажнённая<br>для стоек</button>
+                <button class="humidity-button" type="button" data-humidity="wet" aria-pressed="false">Влажная<br>для плетения</button>
+              </div>
+              <p class="humidity-rule" id="humidityRule">На сгибе слегка пружинит и не ломается. Подходит для установки и аккуратного заведения стоек.</p>
+            </section>
+          </div>
+
+          <div>
+            <section class="panel" aria-labelledby="volumesTitle">
+              <h2 class="panel-title" id="volumesTitle">Сколько развести</h2>
+              <div class="beaker-grid">
+                <div class="beaker-card">
+                  <svg class="beaker-svg" viewBox="0 0 80 126" role="img" aria-label="Стаканчик с водной морилкой">
+                    <defs><clipPath id="clipStain"><path d="M15 16H65L59 112Q40 119 21 112Z"/></clipPath></defs>
+                    <path d="M13 14H67L61 114Q40 122 19 114Z" fill="#FBF8F2" stroke="#B9AA98" stroke-width="1.5"/>
+                    <rect id="fillStain" x="16" y="75" width="48" height="38" fill="#C58C61" clip-path="url(#clipStain)"/>
+                    <path d="M18 37H62M20 57H60" stroke="#E3D8CA" stroke-width="1"/>
+                  </svg>
+                  <div class="beaker-title">Морилка</div><div class="beaker-amount" id="stainAmount">—</div><div class="beaker-unit">мл</div>
+                </div>
+                <div class="beaker-card">
+                  <svg class="beaker-svg" viewBox="0 0 80 126" role="img" aria-label="Стаканчик с водой для морилки">
+                    <defs><clipPath id="clipStainWater"><path d="M15 16H65L59 112Q40 119 21 112Z"/></clipPath></defs>
+                    <path d="M13 14H67L61 114Q40 122 19 114Z" fill="#FBF8F2" stroke="#B9AA98" stroke-width="1.5"/>
+                    <rect id="fillStainWater" x="16" y="75" width="48" height="38" fill="#C7D6D9" clip-path="url(#clipStainWater)"/>
+                    <path d="M18 37H62M20 57H60" stroke="#E3D8CA" stroke-width="1"/>
+                  </svg>
+                  <div class="beaker-title">Вода для морилки</div><div class="beaker-amount" id="stainWaterAmount">—</div><div class="beaker-unit">мл</div>
+                </div>
+                <div class="beaker-card">
+                  <svg class="beaker-svg" viewBox="0 0 80 126" role="img" aria-label="Стаканчик с клеем ПВА">
+                    <defs><clipPath id="clipPva"><path d="M15 16H65L59 112Q40 119 21 112Z"/></clipPath></defs>
+                    <path d="M13 14H67L61 114Q40 122 19 114Z" fill="#FBF8F2" stroke="#B9AA98" stroke-width="1.5"/>
+                    <rect id="fillPva" x="16" y="75" width="48" height="38" fill="#F0E4C9" clip-path="url(#clipPva)"/>
+                    <path d="M18 37H62M20 57H60" stroke="#E3D8CA" stroke-width="1"/>
+                  </svg>
+                  <div class="beaker-title">Клей ПВА</div><div class="beaker-amount" id="pvaAmount">—</div><div class="beaker-unit">мл</div>
+                </div>
+                <div class="beaker-card">
+                  <svg class="beaker-svg" viewBox="0 0 80 126" role="img" aria-label="Стаканчик с водой для грунтовки">
+                    <defs><clipPath id="clipPrimerWater"><path d="M15 16H65L59 112Q40 119 21 112Z"/></clipPath></defs>
+                    <path d="M13 14H67L61 114Q40 122 19 114Z" fill="#FBF8F2" stroke="#B9AA98" stroke-width="1.5"/>
+                    <rect id="fillPrimerWater" x="16" y="75" width="48" height="38" fill="#C7D6D9" clip-path="url(#clipPrimerWater)"/>
+                    <path d="M18 37H62M20 57H60" stroke="#E3D8CA" stroke-width="1"/>
+                  </svg>
+                  <div class="beaker-title">Вода для ПВА</div><div class="beaker-amount" id="primerWaterAmount">—</div><div class="beaker-unit">мл</div>
+                </div>
+                <div class="beaker-card">
+                  <svg class="beaker-svg" viewBox="0 0 80 126" role="img" aria-label="Стаканчик с акриловым лаком">
+                    <defs><clipPath id="clipLacquer"><path d="M15 16H65L59 112Q40 119 21 112Z"/></clipPath></defs>
+                    <path d="M13 14H67L61 114Q40 122 19 114Z" fill="#FBF8F2" stroke="#B9AA98" stroke-width="1.5"/>
+                    <rect id="fillLacquer" x="16" y="75" width="48" height="38" fill="#D9C8AC" clip-path="url(#clipLacquer)"/>
+                    <path d="M18 37H62M20 57H60" stroke="#E3D8CA" stroke-width="1"/>
+                  </svg>
+                  <div class="beaker-title">Акриловый лак · 2 слоя</div><div class="beaker-amount" id="lacquerMixAmount">—</div><div class="beaker-unit">мл</div>
+                </div>
+              </div>
+              <p class="feedback" id="mixFeedback" aria-live="polite">Расход ориентировочный — сначала проверьте состав на нескольких трубочках.</p>
+            </section>
+            <section class="note-card" style="margin-top:14px" aria-labelledby="mixNoteTitle">
+              <h3 id="mixNoteTitle">Проверка на сгибе</h3>
+              <p>Подходящая влажность — трубочка сгибается без трещин и не оставляет капель на ладони. Перед плетением проверьте несколько трубочек из одной партии.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span><strong>Лоза · рабочая тетрадь мастера</strong></span>
+      <span>Данные хранятся только локально в браузере на вашем устройстве. Расчёты ориентировочные и не являются публичной офертой.</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "loza_master_workbook_orders_v2";
+      const MAX_ORDERS = 500;
+      const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
+      const CHECK_STEPS = ["Нарезка", "Крутка", "Покраска", "Плетение", "Лак и финиш"];
+      const tubeTypes = {
+        thin: { label: "Спица 1,5 мм · 30 см", length: 30, pitch: 0.65, stakeSpacing: 2.4, strands: 4, materialFactor: 1 },
+        thick: { label: "Спица 2,0 мм · 40 см", length: 40, pitch: 0.82, stakeSpacing: 2.9, strands: 3, materialFactor: 1.22 }
+      };
+      const weavingTypes = {
+        chintz: { label: "Ситцевое", multiplier: 1, multiple: 2 },
+        rope2: { label: "Верёвочка в 2 трубочки", multiplier: 1.42, multiple: 2 },
+        rope3: { label: "Верёвочка в 3 трубочки", multiplier: 1.68, multiple: 3 },
+        layered: { label: "Послойное плетение", multiplier: 1.2, multiple: 4 }
+      };
+      const paperFormats = {
+        a4: { label: "А4", width: 21, length: 29.7 },
+        a3: { label: "А3 / газетный лист", width: 29.7, length: 42 }
+      };
+      const presets = {
+        tray: { shape: "oval", length: 36, width: 25, height: 7, lid: false, handles: false },
+        breadbox: { shape: "oval", length: 34, width: 24, height: 14, lid: true, handles: false },
+        basket: { shape: "round", diameter: 25, height: 20, lid: false, handles: true },
+        box: { shape: "rect", length: 30, width: 22, height: 20, lid: true, handles: false },
+        planter: { shape: "round", diameter: 20, height: 19, lid: false, handles: false },
+        napkin: { shape: "rect", length: 22, width: 10, height: 12, lid: false, handles: false }
+      };
+      const humidityRules = {
+        dry: "Трубочка почти не гнётся и может ломаться на сгибе. Такую лозу удобно хранить; перед работой её нужно подготовить.",
+        damp: "На сгибе слегка пружинит и не ломается. Подходит для установки и аккуратного заведения стоек.",
+        wet: "Легко сгибается, но не выделяет капли. Подходит для плетения; лишнюю влагу промокните тканью."
+      };
+
+      const $ = id => document.getElementById(id);
+      const el = {
+        calculatorForm: $("calculatorForm"), tubeType: $("tubeType"), paperFormat: $("paperFormat"), stripWidth: $("stripWidth"), weaving: $("weaving"), edgeType: $("edgeType"), reserve: $("reserve"),
+        roundDimensions: $("roundDimensions"), ovalDimensions: $("ovalDimensions"), rectDimensions: $("rectDimensions"),
+        diameter: $("diameter"), roundHeight: $("roundHeight"), ovalLength: $("ovalLength"), ovalWidth: $("ovalWidth"), ovalHeight: $("ovalHeight"), length: $("length"), width: $("width"), rectHeight: $("rectHeight"),
+        addLid: $("addLid"), addHandles: $("addHandles"), calcValidation: $("calcValidation"),
+        totalCount: $("totalCount"), resultCaption: $("resultCaption"), paperCount: $("paperCount"), paperDetail: $("paperDetail"), floorCount: $("floorCount"), stakesCount: $("stakesCount"), wallsCount: $("wallsCount"), edgeCount: $("edgeCount"), lidCount: $("lidCount"), handlesCount: $("handlesCount"), reserveCount: $("reserveCount"), totalBreakdown: $("totalBreakdown"),
+        stakeHint: $("stakeHint"), rhythmHint: $("rhythmHint"), primerAmount: $("primerAmount"), lacquerAmount: $("lacquerAmount"),
+        orderName: $("orderName"), colorRecipe: $("colorRecipe"), tubeCost: $("tubeCost"), laborCost: $("laborCost"), saveOrder: $("saveOrder"), priceTotal: $("priceTotal"), materialPrice: $("materialPrice"), laborPrice: $("laborPrice"), priceTubeCount: $("priceTubeCount"), orderFeedback: $("orderFeedback"), backupFeedback: $("backupFeedback"), orderList: $("orderList"), orderCount: $("orderCount"), emptyOrders: $("emptyOrders"), importFile: $("importFile"),
+        mixRange: $("mixRange"), mixCount: $("mixCount"), mixCountLabel: $("mixCountLabel"), mixTubeType: $("mixTubeType"), mixFeedback: $("mixFeedback"), humidityRule: $("humidityRule")
+      };
+
+      const fmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+      const intFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+      const moneyFmt = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+      let idSequence = 0;
+      let currentCalculation = null;
+      let orders = loadOrders();
+      let activeOrderId = null;
+      let activeOrderChecks = [false, false, false, false, false];
+      let activePreset = "";
+
+      function number(value) { return fmt.format(value); }
+      function integer(value) { return intFmt.format(value); }
+      function money(value) { return moneyFmt.format(value) + " ₽"; }
+      function selected(name) {
+        const node = document.querySelector('input[name="' + name + '"]:checked');
+        return node ? node.value : "";
+      }
+      function shapeValue() { return selected("shape") || "round"; }
+      function baseValue() { return selected("baseType") || "woven"; }
+      function setText(node, value) { if (node) node.textContent = String(value); }
+      function setFeedback(node, message, isError) {
+        setText(node, message || "");
+        if (node) node.classList.toggle("error", Boolean(isError));
+      }
+      function validPositive(value) { return Number.isFinite(value) && value >= 1 && value <= 500; }
+      function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+      function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+      function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+
+      function readDimensions() {
+        const shape = shapeValue();
+        if (shape === "round") return { diameter: Number(el.diameter.value), height: Number(el.roundHeight.value) };
+        if (shape === "oval") return { length: Number(el.ovalLength.value), width: Number(el.ovalWidth.value), height: Number(el.ovalHeight.value) };
+        return { length: Number(el.length.value), width: Number(el.width.value), height: Number(el.rectHeight.value) };
+      }
+
+      function geometryFor(shape, dimensions) {
+        if (shape === "round") {
+          const diameter = dimensions.diameter;
+          const perimeter = Math.PI * diameter;
+          return { floorArea: Math.PI * Math.pow(diameter / 2, 2), perimeter, wallArea: perimeter * dimensions.height, minSide: diameter, maxSide: diameter, label: "Круглое изделие", dimensionText: "Ø " + number(diameter) + " см" };
+        }
+        if (shape === "oval") {
+          const a = dimensions.length / 2;
+          const b = dimensions.width / 2;
+          const perimeter = Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+          return { floorArea: Math.PI * a * b, perimeter, wallArea: perimeter * dimensions.height, minSide: Math.min(dimensions.length, dimensions.width), maxSide: Math.max(dimensions.length, dimensions.width), label: "Овальное изделие", dimensionText: number(dimensions.length) + " × " + number(dimensions.width) + " см" };
+        }
+        const floorArea = dimensions.length * dimensions.width;
+        const perimeter = 2 * (dimensions.length + dimensions.width);
+        return { floorArea, perimeter, wallArea: perimeter * dimensions.height, minSide: Math.min(dimensions.length, dimensions.width), maxSide: Math.max(dimensions.length, dimensions.width), label: "Прямоугольное изделие", dimensionText: number(dimensions.length) + " × " + number(dimensions.width) + " см" };
+      }
+
+      function safeOption(value, allowed, fallback) {
+        return allowed.includes(value) ? value : fallback;
+      }
+
+
+      function paperYield(formatKey, stripWidth, tubeKey) {
+        const safeFormatKey = safeOption(formatKey, Object.keys(paperFormats), "a4");
+        const safeTubeKey = safeOption(tubeKey, Object.keys(tubeTypes), "thin");
+        const format = paperFormats[safeFormatKey];
+        const tube = tubeTypes[safeTubeKey];
+        const safeStripWidth = Number.isFinite(stripWidth) && stripWidth > 0 ? stripWidth : 7;
+        const stripsPerSheet = Math.max(1, Math.floor(format.width / safeStripWidth));
+        const lengthFits = format.length >= tube.length * 0.97;
+        const stripsPerTube = lengthFits ? 1 : 2;
+        const lengthEfficiency = lengthFits ? 0.97 : 0.9;
+        const tubesPerSheet = Math.max(0.01, stripsPerSheet / stripsPerTube * lengthEfficiency);
+        return { stripsPerSheet, stripsPerTube, tubesPerSheet, stripWidth: safeStripWidth, formatKey: safeFormatKey };
+      }
+
+      function computeCalculation() {
+        const shape = shapeValue();
+        const dimensions = readDimensions();
+        if (!Object.values(dimensions).every(validPositive)) {
+          el.calcValidation.textContent = "Введите все размеры от 1 до 500 см.";
+          el.calcValidation.classList.add("visible");
+          currentCalculation = null;
+          renderInvalid();
+          updatePrice();
+          updateDiagram(shape, null);
+          return null;
+        }
+        el.calcValidation.classList.remove("visible");
+
+        const tubeKey = safeOption(el.tubeType.value, Object.keys(tubeTypes), "thin");
+        const tube = tubeTypes[tubeKey];
+        const weavingKey = safeOption(el.weaving.value, Object.keys(weavingTypes), "chintz");
+        const weaving = weavingTypes[weavingKey];
+        const baseKey = baseValue() === "plywood" ? "plywood" : "woven";
+        const edgeKey = safeOption(el.edgeType.value, ["simple", "decorative"], "simple");
+        const reservePercent = Number(["10", "12", "15"].includes(el.reserve.value) ? el.reserve.value : "12");
+        const stripWidthRaw = Number(el.stripWidth.value);
+        const stripWidth = Number.isFinite(stripWidthRaw) && stripWidthRaw > 0 ? stripWidthRaw : 7;
+        const paperFormat = safeOption(el.paperFormat.value, Object.keys(paperFormats), "a4");
+        const geometry = geometryFor(shape, dimensions);
+        const floorFactor = shape === "round" ? 1.08 : shape === "oval" ? 1.07 : 1.04;
+        const wallFactor = shape === "round" ? 1.05 : shape === "oval" ? 1.07 : 1.08;
+        const minSide = geometry.minSide;
+        const perimeter = geometry.perimeter;
+        const floorArea = geometry.floorArea;
+        const wallArea = geometry.wallArea;
+
+        const floorRaw = baseKey === "woven" ? (2 * floorArea / (tube.pitch * tube.length)) * floorFactor : 0;
+        const spacing = baseKey === "plywood" ? 2.5 : tube.stakeSpacing;
+        const rawPositions = Math.ceil(perimeter / spacing);
+        const countMultiple = shape === "rect" ? lcm(weaving.multiple, 4) : weaving.multiple;
+        const stakePositions = Math.max(countMultiple, Math.ceil(rawPositions / countMultiple) * countMultiple);
+        const actualStakeSpacing = perimeter / stakePositions;
+        const anchorLength = baseKey === "plywood" ? 5 : Math.min(13, Math.max(6, spacing * 2.2));
+        const wovenBaseAllowance = baseKey === "woven" ? minSide * 0.62 : 0;
+        const edgeStakeAllowance = edgeKey === "decorative" ? 7 : 3;
+        const stakeLength = dimensions.height + anchorLength + wovenBaseAllowance + edgeStakeAllowance;
+        const stakesRaw = stakePositions * stakeLength / tube.length;
+        const wallsRaw = wallArea / (tube.pitch * tube.length) * wallFactor * weaving.multiplier;
+        const edgeRaw = perimeter * (edgeKey === "decorative" ? 0.34 : 0.09);
+
+        let lidRaw = 0;
+        let lidArea = 0;
+        if (el.addLid.checked) {
+          const lidRimHeight = Math.max(2.5, Math.min(5, dimensions.height * 0.22));
+          const lidBaseRaw = 2 * floorArea / (tube.pitch * tube.length) * floorFactor;
+          const lidWallRaw = (perimeter * lidRimHeight) / (tube.pitch * tube.length) * wallFactor * 0.92;
+          const lidEdgeRaw = perimeter * (edgeKey === "decorative" ? 0.22 : 0.07);
+          lidRaw = lidBaseRaw + lidWallRaw + lidEdgeRaw;
+          lidArea = floorArea + perimeter * lidRimHeight;
+        }
+
+        let handlesRaw = 0;
+        if (el.addHandles.checked) {
+          const loopPath = 2 * (Math.PI * 7 + 9);
+          handlesRaw = loopPath * tube.strands / tube.length * Math.max(0.8, perimeter / 90);
+        }
+
+        const rawParts = [floorRaw, stakesRaw, wallsRaw, edgeRaw, lidRaw, handlesRaw];
+        const baseParts = rawParts.map(value => Math.ceil(Math.max(0, value)));
+        const baseTotal = baseParts.reduce((sum, item) => sum + item, 0);
+        const reserveAmount = Math.ceil(baseTotal * reservePercent / 100);
+        // Reserve is shown as its own line in the breakdown, so it is never counted twice.
+        const finalParts = baseParts.slice();
+        const total = baseTotal + reserveAmount;
+        const displayedBreakdownTotal = finalParts.reduce((sum, item) => sum + item, 0) + reserveAmount;
+        if (displayedBreakdownTotal !== total) throw new Error("Не удалось согласовать разбивку расхода трубочек.");
+
+        const yieldInfo = paperYield(paperFormat, stripWidth, tubeKey);
+        const sheets = Math.max(0, Math.ceil(total / yieldInfo.tubesPerSheet * 1.04));
+        const paperLengthText = yieldInfo.stripsPerTube === 2 ? "Для трубочки 40 см две полосы соединяются в одну." : "Длина одной полосы подходит для выбранной трубочки.";
+        const paperExplanation = paperFormats[paperFormat].label + ": примерно " + yieldInfo.stripsPerSheet + " полосы по " + number(stripWidth) + " см на лист; " + paperLengthText;
+
+        const starter = minSide <= 25 ? 4 : 5;
+        const starterHint = "Плетёное дно: начните с крестовины " + starter + "×" + starter + ", затем разведите лучи равномерно по периметру.";
+        const plywoodHint = "Фанерное донышко: ориентир — " + integer(stakePositions) + " отверстий, шаг около " + number(actualStakeSpacing) + " см. Количество округлено до кратности узора и углов.";
+        const rhythmHint = "Для узора «" + weaving.label + "» выбрано " + integer(weaving.multiple) + " как базовая кратность; на прямоугольных изделиях учтены четыре угла.";
+
+        const surfaceM2 = (floorArea + wallArea + lidArea) / 10000 * 1.12;
+        const primerTotal = Math.max(4, Math.ceil(surfaceM2 * 60));
+        const pvaMl = Math.ceil(primerTotal / 2);
+        const waterMl = primerTotal - pvaMl;
+        const lacquerMl = Math.max(5, Math.ceil(surfaceM2 * 140));
+
+        const result = {
+          shape, dimensions, geometry, tubeKey, tube, weavingKey, weaving, baseKey, edgeKey, reservePercent,
+          floorArea, perimeter, wallArea, stakePositions, actualStakeSpacing, finalParts, baseParts, reserveAmount, total,
+          sheets, yieldInfo, paperExplanation, starterHint, plywoodHint, rhythmHint, primerTotal, pvaMl, waterMl, lacquerMl,
+          surfaceM2, lid: el.addLid.checked, handles: el.addHandles.checked
+        };
+        currentCalculation = result;
+        renderCalculation(result);
+        updateDiagram(shape, result);
+        updatePrice();
+        return result;
+      }
+
+      function renderInvalid() {
+        [el.totalCount, el.paperCount, el.floorCount, el.stakesCount, el.wallsCount, el.edgeCount, el.lidCount, el.handlesCount, el.reserveCount, el.totalBreakdown, el.primerAmount, el.lacquerAmount].forEach(node => setText(node, "—"));
+        setText(el.resultCaption, "Проверьте размеры изделия.");
+        setText(el.paperDetail, "");
+        setText(el.stakeHint, "После ввода размеров появится подсказка по стойкам.");
+        setText(el.rhythmHint, "");
+      }
+
+      function renderCalculation(result) {
+        const parts = result.finalParts;
+        setText(el.totalCount, integer(result.total));
+        setText(el.paperCount, "≈ " + integer(result.sheets) + " листов");
+        setText(el.resultCaption, result.geometry.label + " · " + result.weaving.label.toLowerCase() + (result.lid ? " · с крышкой" : "") + (result.handles ? " · с ручками" : ""));
+        setText(el.paperDetail, result.paperExplanation);
+        setText(el.floorCount, integer(parts[0]) + " шт.");
+        setText(el.stakesCount, integer(parts[1]) + " шт.");
+        setText(el.wallsCount, integer(parts[2]) + " шт.");
+        setText(el.edgeCount, integer(parts[3]) + " шт.");
+        setText(el.lidCount, integer(parts[4]) + " шт.");
+        setText(el.handlesCount, integer(parts[5]) + " шт.");
+        setText(el.reserveCount, "+" + integer(result.reserveAmount) + " шт.");
+        setText(el.totalBreakdown, integer(result.total) + " шт.");
+        setText(el.stakeHint, result.baseKey === "woven" ? result.starterHint : result.plywoodHint);
+        setText(el.rhythmHint, result.rhythmHint);
+        setText(el.primerAmount, result.primerTotal + " мл");
+        setText(el.lacquerAmount, result.lacquerMl + " мл");
+      }
+
+      function setSvgPath(id, d) { const node = $(id); if (node) node.setAttribute("d", d); }
+      function setSvgText(id, value) { const node = $(id); if (node) node.textContent = value; }
+      function updateDiagram(shape, result) {
+        const round = $("roundDrawing");
+        const rect = $("rectDrawing");
+        round.setAttribute("display", shape === "rect" ? "none" : "inline");
+        rect.setAttribute("display", shape === "rect" ? "inline" : "none");
+        $("lidDrawing").setAttribute("display", el.addLid.checked ? "inline" : "none");
+        $("handlesDrawing").setAttribute("display", el.addHandles.checked ? "inline" : "none");
+        let topY = 105;
+        let height = 18;
+        let horizontalLabel = "";
+        let widthLabel = "";
+        let ratio = 1;
+        if (result) {
+          height = result.dimensions.height;
+          const d = result.dimensions;
+          horizontalLabel = result.shape === "round" ? "Ø " + number(d.diameter) + " см" : "Длина " + number(d.length) + " см";
+          widthLabel = result.shape === "round" ? "" : "Ширина " + number(d.width) + " см";
+          ratio = result.shape === "round" ? 1 : clamp(d.length / d.width, 0.72, 1.85);
+          topY = 220 - clamp(52 + height / Math.max(8, result.geometry.minSide) * 55, 62, 120);
+        } else {
+          horizontalLabel = shape === "round" ? "Диаметр" : "Длина";
+          widthLabel = shape === "oval" ? "Ширина" : "";
+        }
+        const bodyHeight = 220 - topY;
+        if (shape !== "rect") {
+          const rx = shape === "round" ? 75 : clamp(67 * Math.sqrt(ratio), 58, 103);
+          const ry = shape === "round" ? 21 : clamp(22 / Math.sqrt(ratio), 13, 25);
+          const left = 200 - rx;
+          const right = 200 + rx;
+          const bottomLeft = 200 - rx * 0.76;
+          const bottomRight = 200 + rx * 0.76;
+          setSvgPath("roundBody", "M" + left + " " + topY + " C" + (left + 3) + " " + (topY + bodyHeight * .42) + " " + (bottomLeft - 7) + " " + (220 - 4) + " " + bottomLeft + " 220 C" + (bottomLeft + 20) + " 240 " + (bottomRight - 20) + " 240 " + bottomRight + " 220 C" + (bottomRight + 7) + " " + (220 - 4) + " " + (right - 3) + " " + (topY + bodyHeight * .42) + " " + right + " " + topY + "Z");
+          $("roundTop").setAttribute("cx", "200");
+          $("roundTop").setAttribute("cy", String(topY));
+          $("roundTop").setAttribute("rx", String(rx));
+          $("roundTop").setAttribute("ry", String(ry));
+          setSvgPath("roundBottom", "M" + bottomLeft + " 220 C" + (bottomLeft + 20) + " 240 " + (bottomRight - 20) + " 240 " + bottomRight + " 220");
+          setSvgPath("roundWeave1", "M" + (left + 5) + " " + (topY + bodyHeight * .34) + " Q200 " + (topY + bodyHeight * .48) + " " + (right - 5) + " " + (topY + bodyHeight * .34));
+          setSvgPath("roundWeave2", "M" + (left + 9) + " " + (topY + bodyHeight * .59) + " Q200 " + (topY + bodyHeight * .72) + " " + (right - 9) + " " + (topY + bodyHeight * .59));
+          setSvgPath("roundWeave3", "M" + (left + 13) + " " + (topY + bodyHeight * .82) + " Q200 " + (topY + bodyHeight * .92) + " " + (right - 13) + " " + (topY + bodyHeight * .82));
+          setSvgPath("lidShape", "M" + (left - 2) + " " + (topY - 5) + " Q200 " + (topY - ry - 15) + " " + (right + 2) + " " + (topY - 5) + " L" + (right - 4) + " " + topY + " Q200 " + (topY + ry + 2) + " " + (left + 4) + " " + topY + "Z");
+        } else {
+          const rx = clamp(66 * Math.sqrt(ratio), 58, 100);
+          const left = 200 - rx;
+          const right = 200 + rx;
+          const frontLeft = 200 - rx * .78;
+          const frontRight = 200 + rx * .78;
+          const sideDepth = clamp(22 + ratio * 5, 24, 34);
+          const backLeft = left + sideDepth;
+          const backRight = right + sideDepth;
+          const rectTop = topY + 1;
+          setSvgPath("rectBody", "M" + left + " " + rectTop + " L" + backLeft + " " + (rectTop - 18) + " L" + (backRight) + " " + (rectTop - 18) + " L" + right + " " + rectTop + " L" + right + " 220 L" + left + " 220Z");
+          setSvgPath("rectSide", "M" + right + " " + rectTop + " L" + backRight + " " + (rectTop - 18) + " L" + backRight + " 202 L" + right + " 220Z");
+          setSvgPath("rectRim", "M" + left + " " + rectTop + " L" + backLeft + " " + (rectTop - 18) + " L" + backRight + " " + (rectTop - 18) + " L" + right + " " + rectTop + "Z");
+          setSvgPath("rectWeave1", "M" + left + " " + (topY + bodyHeight * .35) + " L" + right + " " + (topY + bodyHeight * .35) + " L" + backRight + " " + (topY + bodyHeight * .35 - 18));
+          setSvgPath("rectWeave2", "M" + left + " " + (topY + bodyHeight * .61) + " L" + right + " " + (topY + bodyHeight * .61) + " L" + backRight + " " + (topY + bodyHeight * .61 - 18));
+          setSvgPath("rectWeave3", "M" + left + " " + (topY + bodyHeight * .85) + " L" + right + " " + (topY + bodyHeight * .85) + " L" + backRight + " " + (topY + bodyHeight * .85 - 18));
+          setSvgPath("lidShape", "M" + (left - 2) + " " + (topY - 5) + " L" + (backLeft - 2) + " " + (topY - 23) + " L" + (backRight + 2) + " " + (topY - 23) + " L" + (right + 2) + " " + (topY - 5) + "Z");
+        }
+        setSvgPath("horizontalMeasure", "M118 255L282 255");
+        setSvgPath("verticalMeasure", "M329 " + topY + "L329 220");
+        setSvgText("horizontalText", horizontalLabel);
+        setSvgText("verticalText", "Высота " + number(height) + " см");
+        setSvgText("widthText", widthLabel);
+        $("verticalText").setAttribute("y", String((topY + 220) / 2));
+        $("verticalText").setAttribute("transform", "rotate(90 340 " + ((topY + 220) / 2) + ")");
+        $("horizontalText").setAttribute("y", "271");
+        $("widthText").setAttribute("y", "286");
+      }
+
+      function updateShapeFields() {
+        const shape = shapeValue();
+        el.roundDimensions.hidden = shape !== "round";
+        el.ovalDimensions.hidden = shape !== "oval";
+        el.rectDimensions.hidden = shape !== "rect";
+      }
+
+      function readPriceInput(node, maxValue) {
+        const raw = node.value.trim();
+        if (raw === "") return 0;
+        const value = Number(raw);
+        return Number.isFinite(value) ? clamp(value, 0, maxValue) : 0;
+      }
+
+      function updatePrice() {
+        const count = currentCalculation ? currentCalculation.total : 0;
+        const tubeCost = readPriceInput(el.tubeCost, 1000000);
+        const laborCost = readPriceInput(el.laborCost, 100000000);
+        const materials = count * tubeCost;
+        setText(el.priceTotal, money(materials + laborCost));
+        setText(el.materialPrice, money(materials));
+        setText(el.laborPrice, money(laborCost));
+        setText(el.priceTubeCount, integer(count) + " шт.");
+      }
+
+      function currentState() {
+        return {
+          shape: shapeValue(), tubeType: el.tubeType.value, paperFormat: el.paperFormat.value, stripWidth: el.stripWidth.value,
+          baseType: baseValue(), weaving: el.weaving.value, edgeType: el.edgeType.value, reserve: el.reserve.value,
+          lid: el.addLid.checked, handles: el.addHandles.checked,
+          dimensions: { diameter: el.diameter.value, roundHeight: el.roundHeight.value, ovalLength: el.ovalLength.value, ovalWidth: el.ovalWidth.value, ovalHeight: el.ovalHeight.value, length: el.length.value, width: el.width.value, rectHeight: el.rectHeight.value }
+        };
+      }
+
+      function applyState(state) {
+        if (!state || typeof state !== "object") return;
+        const valid = (value, list, fallback) => list.includes(value) ? value : fallback;
+        el.tubeType.value = valid(state.tubeType, ["thin", "thick"], "thin");
+        el.paperFormat.value = valid(state.paperFormat, ["a4", "a3"], "a4");
+        el.stripWidth.value = valid(String(state.stripWidth), ["7", "10.5"], "7");
+        el.weaving.value = valid(state.weaving, Object.keys(weavingTypes), "chintz");
+        el.edgeType.value = valid(state.edgeType, ["simple", "decorative"], "simple");
+        el.reserve.value = valid(String(state.reserve), ["10", "12", "15"], "12");
+        el.addLid.checked = Boolean(state.lid);
+        el.addHandles.checked = Boolean(state.handles);
+        const base = document.querySelector('input[name="baseType"][value="' + (state.baseType === "plywood" ? "plywood" : "woven") + '"]');
+        base.checked = true;
+        const shape = valid(state.shape, ["round", "oval", "rect"], "round");
+        const shapeInput = document.querySelector('input[name="shape"][value="' + shape + '"]');
+        shapeInput.checked = true;
+        const d = state.dimensions && typeof state.dimensions === "object" ? state.dimensions : {};
+        const ids = ["diameter", "roundHeight", "ovalLength", "ovalWidth", "ovalHeight", "length", "width", "rectHeight"];
+        ids.forEach(id => {
+          const value = Number(d[id]);
+          if (Number.isFinite(value) && value >= 1 && value <= 500) el[id].value = String(value);
+        });
+        updateShapeFields();
+        computeCalculation();
+      }
+
+      function getOrderPayload() {
+        const calculation = computeCalculation();
+        if (!calculation) {
+          setFeedback(el.orderFeedback, "Сначала проверьте размеры в разделе «Расчёт».", true);
+          return null;
+        }
+        const name = el.orderName.value.trim() || "Изделие без названия";
+        const color = el.colorRecipe.value.trim();
+        const tubeRaw = el.tubeCost.value.trim();
+        const laborRaw = el.laborCost.value.trim();
+        const tubeCost = tubeRaw === "" ? 0 : Number(tubeRaw);
+        const laborCost = laborRaw === "" ? 0 : Number(laborRaw);
+        if (!Number.isFinite(tubeCost) || tubeCost < 0 || tubeCost > 1000000 || !Number.isFinite(laborCost) || laborCost < 0 || laborCost > 100000000) {
+          setFeedback(el.orderFeedback, "Проверьте стоимость трубочки и работы мастера.", true);
+          return null;
+        }
+        const materialPrice = calculation.total * tubeCost;
+        return {
+          name: name.slice(0, 120), color: color.slice(0, 1200), state: currentState(),
+          calculation: { shape: calculation.shape, total: calculation.total, sheets: calculation.sheets, dimensionText: calculation.geometry.dimensionText },
+          tubeCost, laborCost, materialPrice, totalPrice: materialPrice + laborCost,
+          checks: activeOrderChecks.slice(0, 5)
+        };
+      }
+
+      function calculationTransferNote(calculation) {
+        const shapeName = calculation.shape === "round" ? "круглое" : calculation.shape === "oval" ? "овальное" : "прямоугольное";
+        const d = calculation.dimensions;
+        const dimensionsText = calculation.shape === "round"
+          ? "диаметр " + number(d.diameter) + " × высота " + number(d.height) + " см"
+          : "длина " + number(d.length) + " × ширина " + number(d.width) + " × высота " + number(d.height) + " см";
+        const baseName = calculation.baseKey === "plywood" ? "фанерное донышко" : "плетёное дно";
+        const edgeName = calculation.edgeKey === "decorative" ? "пышная загибка" : "простая загибка";
+        const paperName = paperFormats[calculation.yieldInfo.formatKey].label + ", полоса " + number(calculation.yieldInfo.stripWidth) + " см";
+        return "Параметры расчёта: " + shapeName + " изделие, " + dimensionsText + "; " + calculation.tube.label + "; бумага " + paperName + "; " + baseName + "; " + calculation.weaving.label + "; " + edgeName + "; крышка: " + (calculation.lid ? "да" : "нет") + "; ручки: " + (calculation.handles ? "да" : "нет") + "; запас " + calculation.reservePercent + "%; всего " + integer(calculation.total) + " трубочек; бумага — примерно " + integer(calculation.sheets) + " листов.";
+      }
+
+      function summaryText(payload, clientCopy) {
+        const s = payload.state;
+        const c = payload.calculation;
+        const shapeName = c.shape === "round" ? "Круглая форма" : c.shape === "oval" ? "Овальная форма" : "Прямоугольная форма";
+        const baseName = s.baseType === "plywood" ? "Фанерное донышко" : "Плетёное дно";
+        const edgeName = s.edgeType === "decorative" ? "Пышная загибка" : "Простая загибка";
+        const lines = clientCopy ? ["Здравствуйте! Подготовила предварительную смету на изделие."] : ["РАБОЧАЯ СМЕТА · БУМАЖНАЯ ЛОЗА"];
+        lines.push("Изделие: " + payload.name, "Форма: " + shapeName + " · " + c.dimensionText, "Трубочки: " + tubeTypes[s.tubeType].label, "Бумага: " + paperFormats[s.paperFormat].label + " · полоса " + s.stripWidth + " см", "Основание: " + baseName, "Узор: " + weavingTypes[s.weaving].label, "Край: " + edgeName, "Крышка: " + (s.lid ? "да" : "нет"), "Ручки: " + (s.handles ? "да" : "нет"), "Трубочек: " + integer(c.total), "Бумаги: примерно " + integer(c.sheets) + " листов", "Материалы и подготовка: " + money(payload.materialPrice), "Работа мастера: " + money(payload.laborCost), "Итого: " + money(payload.totalPrice));
+        if (payload.color) lines.push("Рецепт цвета: " + payload.color);
+        if (clientCopy) lines.push("Стоимость предварительная и может измениться после уточнения материалов и деталей изделия.", "Спасибо за интерес к моей работе!");
+        return lines.join("\n");
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (error) { /* fallback below */ }
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+        area.remove();
+        return ok;
+      }
+
+      function createId(existingOrders) {
+        const used = new Set((Array.isArray(existingOrders) ? existingOrders : []).map(item => item && item.id).filter(Boolean));
+        let id = "";
+        let attempts = 0;
+        do {
+          idSequence += 1;
+          try {
+            if (window.crypto && typeof window.crypto.randomUUID === "function") id = window.crypto.randomUUID();
+          } catch (error) {
+            id = "";
+          }
+          if (!id) id = "loza-" + Date.now().toString(36) + "-" + idSequence.toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+          attempts += 1;
+        } while (used.has(id) && attempts < 20);
+        if (used.has(id)) id = "loza-" + Date.now().toString(36) + "-" + (++idSequence).toString(36) + "-" + Math.random().toString(36).slice(2);
+        return id;
+      }
+
+      function normalizeOrder(raw) {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+        const name = typeof raw.name === "string" ? raw.name.slice(0, 120) : "Изделие без названия";
+        const color = typeof raw.color === "string" ? raw.color.slice(0, 1200) : "";
+        const sourceState = raw.state && typeof raw.state === "object" && !Array.isArray(raw.state) ? raw.state : {};
+        const dimsSource = sourceState.dimensions && typeof sourceState.dimensions === "object" && !Array.isArray(sourceState.dimensions) ? sourceState.dimensions : {};
+        const dimensions = {};
+        ["diameter", "roundHeight", "ovalLength", "ovalWidth", "ovalHeight", "length", "width", "rectHeight"].forEach(key => {
+          const value = Number(dimsSource[key]);
+          dimensions[key] = Number.isFinite(value) && value >= 1 && value <= 500 ? String(value) : "20";
+        });
+        const state = {
+          shape: ["round", "oval", "rect"].includes(sourceState.shape) ? sourceState.shape : "round",
+          tubeType: ["thin", "thick"].includes(sourceState.tubeType) ? sourceState.tubeType : "thin",
+          paperFormat: ["a4", "a3"].includes(sourceState.paperFormat) ? sourceState.paperFormat : "a4",
+          stripWidth: ["7", "10.5"].includes(String(sourceState.stripWidth)) ? String(sourceState.stripWidth) : "7",
+          baseType: sourceState.baseType === "plywood" ? "plywood" : "woven",
+          weaving: Object.keys(weavingTypes).includes(sourceState.weaving) ? sourceState.weaving : "chintz",
+          edgeType: sourceState.edgeType === "decorative" ? "decorative" : "simple",
+          reserve: ["10", "12", "15"].includes(String(sourceState.reserve)) ? String(sourceState.reserve) : "12",
+          lid: Boolean(sourceState.lid), handles: Boolean(sourceState.handles), dimensions
+        };
+        const total = Number(raw.calculation && raw.calculation.total);
+        const sheets = Number(raw.calculation && raw.calculation.sheets);
+        const tubeCost = Number(raw.tubeCost);
+        const laborCost = Number(raw.laborCost);
+        if (![total, tubeCost, laborCost].every(Number.isFinite) || total < 0 || total > 10000000 || tubeCost < 0 || tubeCost > 1000000 || laborCost < 0 || laborCost > 100000000) return null;
+        const id = typeof raw.id === "string" && raw.id.trim().length > 0 && raw.id.length <= 100 ? raw.id : createId();
+        const createdAt = typeof raw.createdAt === "string" && Number.isFinite(Date.parse(raw.createdAt)) ? raw.createdAt : new Date().toISOString();
+        const updatedAt = typeof raw.updatedAt === "string" && Number.isFinite(Date.parse(raw.updatedAt)) ? raw.updatedAt : createdAt;
+        const checks = Array.isArray(raw.checks) ? CHECK_STEPS.map((_, index) => Boolean(raw.checks[index])) : [false, false, false, false, false];
+        const materialPrice = total * tubeCost;
+        return { id, name, color, state, calculation: { shape: state.shape, total: Math.round(total), sheets: Number.isFinite(sheets) && sheets >= 0 ? Math.round(sheets) : 0, dimensionText: typeof (raw.calculation && raw.calculation.dimensionText) === "string" ? raw.calculation.dimensionText.slice(0, 100) : "" }, tubeCost, laborCost, materialPrice, totalPrice: materialPrice + laborCost, checks, createdAt, updatedAt };
+      }
+
+      function cloneOrdersForMemory(list) {
+        return list.map(order => ({
+          ...order,
+          state: { ...order.state, dimensions: { ...(order.state && order.state.dimensions || {}) } },
+          calculation: { ...order.calculation },
+          checks: Array.isArray(order.checks) ? order.checks.slice(0, CHECK_STEPS.length) : [false, false, false, false, false]
+        }));
+      }
+
+      function loadOrders() {
+        const memoryOrders = Array.isArray(window.__ordersFallback)
+          ? window.__ordersFallback.map(normalizeOrder).filter(Boolean)
+          : [];
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              const loaded = (parsed.length ? parsed.map(normalizeOrder).filter(Boolean) : memoryOrders).slice(0, MAX_ORDERS);
+              const seen = new Set();
+              loaded.forEach(order => {
+                if (seen.has(order.id)) order.id = createId(loaded.filter(item => item !== order));
+                seen.add(order.id);
+              });
+              window.__ordersFallback = cloneOrdersForMemory(loaded);
+              return loaded;
+            }
+          }
+        } catch (error) {
+          // The in-memory journal remains available when file:// or browser policy blocks storage.
+        }
+        window.__ordersFallback = cloneOrdersForMemory(memoryOrders);
+        return memoryOrders.slice(0, MAX_ORDERS);
+      }
+
+      function persistOrders() {
+        let snapshot;
+        try {
+          snapshot = cloneOrdersForMemory(orders);
+          window.__ordersFallback = snapshot;
+        } catch (error) {
+          window.__ordersFallback = orders.slice();
+        }
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+          return true;
+        } catch (error) {
+          // Do not fail the operation: the current page keeps a complete in-memory copy.
+          setFeedback(el.backupFeedback, "Браузер ограничил постоянное хранение. Заказы пока сохранены в памяти этой вкладки — скачайте резервную копию перед закрытием.", false);
+          return true;
+        }
+      }
+
+      function makeOrderCard(order) {
+        const article = document.createElement("article");
+        article.className = "order-card";
+        article.dataset.id = order.id;
+        const top = document.createElement("div");
+        top.className = "order-card-top";
+        const textWrap = document.createElement("div");
+        textWrap.style.minWidth = "0";
+        const title = document.createElement("h3");
+        title.className = "order-name";
+        title.textContent = order.name || "Изделие без названия";
+        const meta = document.createElement("p");
+        meta.className = "order-meta";
+        const shape = order.calculation.shape === "round" ? "круглое" : order.calculation.shape === "oval" ? "овальное" : "прямоугольное";
+        meta.textContent = shape + " · " + integer(Number(order.calculation.total) || 0) + " трубочек · " + money(Number(order.totalPrice) || 0);
+        const status = document.createElement("span");
+        status.className = "status";
+        const completed = order.checks.filter(Boolean).length;
+        status.textContent = completed === CHECK_STEPS.length ? "Готово" : completed + "/" + CHECK_STEPS.length;
+        textWrap.append(title, meta);
+        top.append(textWrap, status);
+        article.appendChild(top);
+        if (order.color) {
+          const recipe = document.createElement("p");
+          recipe.className = "order-recipe";
+          recipe.textContent = "Цвет / заметка: " + order.color;
+          article.appendChild(recipe);
+        }
+        const progressHead = document.createElement("div");
+        progressHead.className = "order-progress-head";
+        const progressLabel = document.createElement("span");
+        progressLabel.textContent = "Готовность";
+        const progressValue = document.createElement("strong");
+        progressValue.className = "progress-value";
+        progressValue.textContent = Math.round(completed / CHECK_STEPS.length * 100) + "%";
+        progressHead.append(progressLabel, progressValue);
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = (completed / CHECK_STEPS.length * 100) + "%";
+        track.appendChild(fill);
+        article.append(progressHead, track);
+        const checklist = document.createElement("div");
+        checklist.className = "checklist";
+        CHECK_STEPS.forEach((step, index) => {
+          const label = document.createElement("label");
+          label.className = "check-item";
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.checked = Boolean(order.checks[index]);
+          input.dataset.checkIndex = String(index);
+          input.dataset.orderId = order.id;
+          const text = document.createElement("span");
+          text.textContent = step;
+          label.append(input, text);
+          checklist.appendChild(label);
+        });
+        article.appendChild(checklist);
+        const actions = document.createElement("div");
+        actions.className = "order-card-actions";
+        const open = document.createElement("button");
+        open.type = "button";
+        open.className = "small-button";
+        open.textContent = "Редактировать";
+        open.dataset.action = "edit";
+        open.dataset.id = order.id;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "small-button danger";
+        remove.textContent = "Удалить";
+        remove.dataset.action = "delete";
+        remove.dataset.id = order.id;
+        actions.append(open, remove);
+        article.appendChild(actions);
+        return article;
+      }
+
+      function renderOrders() {
+        el.orderList.replaceChildren();
+        el.emptyOrders.hidden = orders.length > 0;
+        setText(el.orderCount, orders.length + (orders.length === 1 ? " заказ" : orders.length >= 2 && orders.length <= 4 ? " заказа" : " заказов"));
+        orders.forEach(order => el.orderList.appendChild(makeOrderCard(order)));
+      }
+
+      function saveOrder() {
+        const payload = getOrderPayload();
+        if (!payload) return;
+        const now = new Date().toISOString();
+        const existingIndex = activeOrderId ? orders.findIndex(item => item.id === activeOrderId) : -1;
+        const isExplicitEdit = existingIndex >= 0;
+        const order = {
+          id: isExplicitEdit ? orders[existingIndex].id : createId(orders),
+          ...payload,
+          createdAt: isExplicitEdit ? orders[existingIndex].createdAt : now,
+          updatedAt: now
+        };
+        if (isExplicitEdit) orders[existingIndex] = order;
+        else orders.unshift(order);
+        if (orders.length > MAX_ORDERS) orders = orders.slice(0, MAX_ORDERS);
+        persistOrders();
+        // Saving ends edit mode. The next click always creates an independent new order.
+        activeOrderId = null;
+        activeOrderChecks = [false, false, false, false, false];
+        el.saveOrder.textContent = "Сохранить заказ";
+        renderOrders();
+        setFeedback(el.orderFeedback, isExplicitEdit ? "Изменения заказа сохранены. Для следующего заказа нажмите «Новая карточка»." : "Новый заказ добавлен в журнал.", false);
+      }
+
+      function openOrder(id) {
+        const order = orders.find(item => item.id === id);
+        if (!order) return;
+        activeOrderId = order.id;
+        el.saveOrder.textContent = "Сохранить изменения";
+        activeOrderChecks = order.checks.slice();
+        applyState(order.state);
+        el.orderName.value = order.name === "Изделие без названия" ? "" : order.name;
+        el.colorRecipe.value = order.color || "";
+        el.tubeCost.value = String(order.tubeCost);
+        el.laborCost.value = String(order.laborCost);
+        updatePrice();
+        setFeedback(el.orderFeedback, "Карточка открыта. После правок сохраните её.", false);
+        setActiveTab("orders");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function deleteOrder(id) {
+        const index = orders.findIndex(item => item.id === id);
+        if (index < 0) return;
+        const removed = orders.splice(index, 1)[0];
+        if (!persistOrders()) {
+          orders.splice(index, 0, removed);
+          return;
+        }
+        if (activeOrderId === id) {
+          activeOrderId = null;
+          activeOrderChecks = [false, false, false, false, false];
+          el.saveOrder.textContent = "Сохранить заказ";
+        }
+        renderOrders();
+        setFeedback(el.orderFeedback, "Заказ удалён из журнала.", false);
+      }
+
+      function clearOrderForm() {
+        activeOrderId = null;
+        activeOrderChecks = [false, false, false, false, false];
+        el.saveOrder.textContent = "Сохранить заказ";
+        el.orderName.value = "";
+        el.colorRecipe.value = "";
+        el.tubeCost.value = "2";
+        el.laborCost.value = "1500";
+        updatePrice();
+        setFeedback(el.orderFeedback, "Новая карточка заказа готова.", false);
+      }
+
+      function exportDatabase() {
+        const payload = { app: "Loza Master Workbook", version: 2, exportedAt: new Date().toISOString(), orders };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "loza-orders-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+        setFeedback(el.backupFeedback, "Файл базы заказов подготовлен.", false);
+      }
+
+      function importDatabaseText(text) {
+        let parsed;
+        try { parsed = JSON.parse(text); }
+        catch (error) { throw new Error("Файл не похож на корректный JSON."); }
+        const source = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.orders) ? parsed.orders : null;
+        if (!source) throw new Error("В файле не найден список заказов.");
+        if (source.length > MAX_ORDERS) throw new Error("В одном файле может быть не более " + MAX_ORDERS + " заказов.");
+        const imported = source.map(normalizeOrder).filter(Boolean);
+        if (source.length && !imported.length) throw new Error("Не найдено ни одной корректной карточки заказа.");
+        const existingIds = new Set(orders.map(order => order.id));
+        imported.forEach(order => {
+          if (!order.id || existingIds.has(order.id)) order.id = createId(orders.concat(imported));
+          while (existingIds.has(order.id)) order.id = createId(orders.concat(imported));
+          existingIds.add(order.id);
+        });
+        const previous = orders;
+        orders = imported.concat(orders).slice(0, MAX_ORDERS);
+        persistOrders();
+        renderOrders();
+        setFeedback(el.backupFeedback, "Импортировано карточек: " + imported.length + ".", false);
+      }
+
+      function setActiveTab(tab) {
+        const tabs = ["calc", "orders", "guide"];
+        tabs.forEach(key => {
+          const button = $("tab" + key.charAt(0).toUpperCase() + key.slice(1));
+          const panel = $("panel" + key.charAt(0).toUpperCase() + key.slice(1));
+          const active = key === tab;
+          button.setAttribute("aria-selected", active ? "true" : "false");
+          button.tabIndex = active ? 0 : -1;
+          panel.hidden = !active;
+        });
+      }
+
+      function resetCalculator() {
+        el.calculatorForm.reset();
+        el.tubeType.value = "thin";
+        el.paperFormat.value = "a4";
+        el.stripWidth.value = "7";
+        el.weaving.value = "chintz";
+        el.edgeType.value = "simple";
+        el.reserve.value = "12";
+        el.addLid.checked = false;
+        el.addHandles.checked = false;
+        document.querySelector('input[name="shape"][value="round"]').checked = true;
+        document.querySelector('input[name="baseType"][value="woven"]').checked = true;
+        el.diameter.value = "24";
+        el.roundHeight.value = "18";
+        el.ovalLength.value = "34";
+        el.ovalWidth.value = "22";
+        el.ovalHeight.value = "12";
+        el.length.value = "30";
+        el.width.value = "20";
+        el.rectHeight.value = "18";
+        activePreset = "";
+        updatePresetState();
+        updateShapeFields();
+        computeCalculation();
+      }
+
+      function updatePresetState() {
+        document.querySelectorAll(".preset-chip").forEach(button => button.setAttribute("aria-pressed", button.dataset.preset === activePreset ? "true" : "false"));
+      }
+
+      function applyPreset(key) {
+        const preset = presets[key];
+        if (!preset) return;
+        document.querySelector('input[name="shape"][value="' + preset.shape + '"]').checked = true;
+        if (preset.shape === "round") {
+          el.diameter.value = String(preset.diameter);
+          el.roundHeight.value = String(preset.height);
+        } else if (preset.shape === "oval") {
+          el.ovalLength.value = String(preset.length);
+          el.ovalWidth.value = String(preset.width);
+          el.ovalHeight.value = String(preset.height);
+        } else {
+          el.length.value = String(preset.length);
+          el.width.value = String(preset.width);
+          el.rectHeight.value = String(preset.height);
+        }
+        el.addLid.checked = Boolean(preset.lid);
+        el.addHandles.checked = Boolean(preset.handles);
+        activePreset = key;
+        updatePresetState();
+        updateShapeFields();
+        computeCalculation();
+      }
+
+      function setBeaker(fillId, amount, maxAmount) {
+        const rect = $(fillId);
+        if (!rect) return;
+        const fullHeight = 94;
+        const fillHeight = clamp(amount / maxAmount, 0, 1) * fullHeight;
+        rect.setAttribute("y", String(113 - fillHeight));
+        rect.setAttribute("height", String(fillHeight));
+      }
+
+      function updateMixer() {
+        let count = Number(el.mixCount.value);
+        if (!Number.isFinite(count) || count < 1) count = 1;
+        count = Math.min(10000, Math.round(count));
+        const factor = tubeTypes[el.mixTubeType.value].materialFactor;
+        const scale = count / 100 * factor;
+        const stain = Math.max(1, Math.round(12 * scale * 10) / 10);
+        const stainWater = Math.max(1, Math.round(24 * scale * 10) / 10);
+        const primerTotal = Math.max(1, Math.round(34 * scale * 10) / 10);
+        const pvaShare = Number(selected("primerRatio") || 1);
+        const pva = primerTotal / (1 + pvaShare);
+        const primerWater = primerTotal - pva;
+        const lacquer = Math.max(1, Math.round(38 * scale * 10) / 10);
+        const values = [stain, stainWater, pva, primerWater, lacquer];
+        setText($("stainAmount"), number(stain));
+        setText($("stainWaterAmount"), number(stainWater));
+        setText($("pvaAmount"), number(pva));
+        setText($("primerWaterAmount"), number(primerWater));
+        setText($("lacquerMixAmount"), number(lacquer));
+        const fillIds = ["fillStain", "fillStainWater", "fillPva", "fillPrimerWater", "fillLacquer"];
+        values.forEach((value, index) => setBeaker(fillIds[index], value, 90));
+        setText(el.mixCountLabel, integer(count));
+        if (Number(el.mixCount.value) !== count) el.mixCount.value = String(count);
+        el.mixRange.value = String(clamp(count, Number(el.mixRange.min), Number(el.mixRange.max)));
+        setText(el.mixFeedback, "Для " + integer(count) + " трубочек · спица " + (el.mixTubeType.value === "thin" ? "1,5" : "2,0") + " мм. Сначала сделайте пробу на нескольких трубочках.");
+      }
+
+      function setHumidity(key) {
+        document.querySelectorAll("[data-humidity]").forEach(button => button.setAttribute("aria-pressed", button.dataset.humidity === key ? "true" : "false"));
+        setText(el.humidityRule, humidityRules[key] || humidityRules.damp);
+      }
+
+      function closeTips(except) {
+        document.querySelectorAll(".tip-button[data-tip]").forEach(button => {
+          if (button.dataset.tip === except) return;
+          button.setAttribute("aria-expanded", "false");
+          const tip = $("tip-" + button.dataset.tip);
+          if (tip) tip.hidden = true;
+        });
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".tab-button").forEach(button => {
+          button.addEventListener("click", () => setActiveTab(button.dataset.tab));
+          button.addEventListener("keydown", event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const keys = ["calc", "orders", "guide"];
+            const index = keys.indexOf(button.dataset.tab);
+            const next = event.key === "Home" ? 0 : event.key === "End" ? keys.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length;
+            const target = document.querySelector('.tab-button[data-tab="' + keys[next] + '"]');
+            setActiveTab(keys[next]);
+            target.focus();
+          });
+        });
+
+        [el.tubeType, el.paperFormat, el.stripWidth, el.weaving, el.edgeType, el.reserve].forEach(node => node.addEventListener("change", () => { activePreset = ""; updatePresetState(); computeCalculation(); }));
+        [el.addLid, el.addHandles].forEach(node => node.addEventListener("change", () => { activePreset = ""; updatePresetState(); computeCalculation(); }));
+        document.querySelectorAll('input[name="shape"]').forEach(node => node.addEventListener("change", () => { activePreset = ""; updatePresetState(); updateShapeFields(); computeCalculation(); }));
+        document.querySelectorAll('input[name="baseType"]').forEach(node => node.addEventListener("change", computeCalculation));
+        [el.diameter, el.roundHeight, el.ovalLength, el.ovalWidth, el.ovalHeight, el.length, el.width, el.rectHeight].forEach(node => {
+          node.addEventListener("input", () => { activePreset = ""; updatePresetState(); computeCalculation(); });
+          node.addEventListener("change", computeCalculation);
+        });
+        document.querySelectorAll(".preset-chip").forEach(button => button.addEventListener("click", () => applyPreset(button.dataset.preset)));
+        $("resetCalc").addEventListener("click", resetCalculator);
+        $("sendToOrder").addEventListener("click", () => {
+          const calculation = computeCalculation();
+          if (!calculation) return;
+          const short = calculation.geometry.label + " · " + calculation.geometry.dimensionText + " · высота " + number(calculation.dimensions.height) + " см";
+          if (!el.orderName.value.trim()) el.orderName.value = short;
+          const marker = "Параметры расчёта:";
+          const previousNotes = el.colorRecipe.value.trim();
+          const retainedNotes = previousNotes.includes(marker) ? previousNotes.slice(0, previousNotes.indexOf(marker)).trim() : previousNotes;
+          const calculationNote = calculationTransferNote(calculation);
+          const noteSpace = Math.max(0, 1200 - calculationNote.length - (retainedNotes ? 2 : 0));
+          el.colorRecipe.value = [retainedNotes.slice(0, noteSpace), calculationNote].filter(Boolean).join("\n\n");
+          setActiveTab("orders");
+          setFeedback(el.orderFeedback, "Параметры изделия и количество трубочек перенесены в заметки заказа.", false);
+        });
+        [el.tubeCost, el.laborCost].forEach(node => node.addEventListener("input", updatePrice));
+        $("saveOrder").addEventListener("click", saveOrder);
+        $("newOrder").addEventListener("click", clearOrderForm);
+        $("copyEstimate").addEventListener("click", async () => {
+          const payload = getOrderPayload();
+          if (!payload) return;
+          const ok = await copyText(summaryText(payload, true));
+          setFeedback(el.orderFeedback, ok ? "Смета скопирована." : "Не удалось скопировать. Проверьте разрешения браузера.", !ok);
+        });
+        $("exportOrders").addEventListener("click", exportDatabase);
+        $("importOrders").addEventListener("click", () => el.importFile.click());
+        el.importFile.addEventListener("change", async () => {
+          const file = el.importFile.files && el.importFile.files[0];
+          if (!file) return;
+          try {
+            if (file.size > MAX_IMPORT_BYTES) throw new Error("Файл слишком большой (максимум 5 МБ).");
+            importDatabaseText(await file.text());
+          } catch (error) {
+            setFeedback(el.backupFeedback, error && error.message ? error.message : "Не удалось прочитать файл.", true);
+          } finally { el.importFile.value = ""; }
+        });
+        el.orderList.addEventListener("click", event => {
+          const button = event.target.closest("button[data-action][data-id]");
+          if (!button) return;
+          if (button.dataset.action === "edit") openOrder(button.dataset.id);
+          if (button.dataset.action === "delete") deleteOrder(button.dataset.id);
+        });
+        el.orderList.addEventListener("change", event => {
+          const input = event.target;
+          if (!(input instanceof HTMLInputElement) || !input.matches("input[data-check-index][data-order-id]")) return;
+          const order = orders.find(item => item.id === input.dataset.orderId);
+          const index = Number(input.dataset.checkIndex);
+          if (!order || !Number.isInteger(index) || index < 0 || index >= CHECK_STEPS.length) return;
+          order.checks[index] = input.checked;
+          order.updatedAt = new Date().toISOString();
+          if (!persistOrders()) {
+            order.checks[index] = !input.checked;
+            input.checked = order.checks[index];
+            return;
+          }
+          if (activeOrderId === order.id) activeOrderChecks = order.checks.slice();
+          const card = input.closest(".order-card");
+          const completed = order.checks.filter(Boolean).length;
+          setText(card.querySelector(".progress-value"), Math.round(completed / CHECK_STEPS.length * 100) + "%");
+          card.querySelector(".progress-fill").style.width = (completed / CHECK_STEPS.length * 100) + "%";
+          setText(card.querySelector(".status"), completed === CHECK_STEPS.length ? "Готово" : completed + "/" + CHECK_STEPS.length);
+        });
+        document.querySelectorAll(".tip-button[data-tip]").forEach(button => button.addEventListener("click", () => {
+          const key = button.dataset.tip;
+          const tip = $("tip-" + key);
+          const willOpen = tip.hidden;
+          closeTips(key);
+          tip.hidden = !willOpen;
+          button.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        }));
+        document.addEventListener("keydown", event => { if (event.key === "Escape") closeTips(); });
+
+        el.mixCount.addEventListener("input", updateMixer);
+        el.mixRange.addEventListener("input", () => { el.mixCount.value = el.mixRange.value; updateMixer(); });
+        el.mixTubeType.addEventListener("change", updateMixer);
+        document.querySelectorAll('input[name="primerRatio"]').forEach(node => node.addEventListener("change", updateMixer));
+        $("useCalcCount").addEventListener("click", () => {
+          if (!currentCalculation) computeCalculation();
+          if (!currentCalculation) {
+            setFeedback(el.mixFeedback, "Сначала введите корректные размеры в расчёте.", true);
+            return;
+          }
+          el.mixCount.value = String(currentCalculation.total);
+          el.mixTubeType.value = currentCalculation.tubeKey;
+          updateMixer();
+          setFeedback(el.mixFeedback, "Количество и тип трубочек перенесены из расчёта.", false);
+        });
+        document.querySelectorAll("[data-humidity]").forEach(button => button.addEventListener("click", () => setHumidity(button.dataset.humidity)));
+      }
+
+      updateShapeFields();
+      renderOrders();
+      bindEvents();
+      computeCalculation();
+      updatePrice();
+      updateMixer();
+      setActiveTab("calc");
+    })();
+  </script>
+</body>
+</html>
